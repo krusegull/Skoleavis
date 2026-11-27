@@ -105,11 +105,18 @@ De fyller ut navn, valgfri e-post, en valgfri melding, laster opp
 dokumentet sitt (Word/PDF/ODT) og eventuelt bilder.
 
 Bidragene havner under **Dashbord → Innsendinger** (Redaktør/Admin), som
-en enkel innboks - de blir **ikke** automatisk til en artikkel. Redaktør/
-Admin åpner dokumentet, og skriver eventuelt innholdet inn som en vanlig
-kladd (**Mine kladder → Ny sak**) dersom saken skal publiseres. Hvert
-bidrag kan merkes "Lest", arkiveres, eller slettes permanent (sletter da
-også de opplastede filene).
+en enkel innboks - de blir **ikke** automatisk til en artikkel. Knappen
+**"Lag kladd fra denne innsendingen"** oppretter en tom kladd og lar deg
+velge hovedbilde blant de innsendte bildene (hvis noen), og tar deg rett
+til redigeringsvisningen. Selve teksten limes inn manuelt fra det
+opplastede dokumentet (åpnes med "Åpne dokument") - limes den inn fra
+Word, bevares fet/kursiv/lister automatisk siden brødtekst-feltet er en
+rik tekstredigerer. Knappen **"Rydd opp med AI"** ved siden av
+brødteksten vasker språk og avsnitt uten å endre innholdet (samme
+prinsipp og kostnad som "Foreslå teaser", se eget avsnitt under) - helt
+valgfritt, så den innsendte teksten kan også bevares helt uendret. Hvert
+bidrag kan i tillegg merkes "Lest", arkiveres, eller slettes permanent
+(sletter da også de opplastede filene).
 
 *(Krever et eget engangs-oppsett i Cloudinary utover vanlig
 bildeopplasting - se README "Innsending fra elever". Uten dette viser

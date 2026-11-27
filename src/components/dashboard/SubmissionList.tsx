@@ -9,6 +9,8 @@ import { formatDate } from "@/lib/utils";
 export function SubmissionList({ submissions }: { submissions: Submission[] }) {
   const router = useRouter();
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [pickingImageFor, setPickingImageFor] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<string>("");
 
   async function setStatus(id: string, status: "NEW" | "READ" | "ARCHIVED") {
     setBusyId(id);
@@ -27,6 +29,32 @@ export function SubmissionList({ submissions }: { submissions: Submission[] }) {
     await fetch(`/api/submissions/${id}`, { method: "DELETE" });
     setBusyId(null);
     router.refresh();
+  }
+
+  function startCreateArticle(submission: Submission) {
+    if (submission.imageUrls.length === 0) {
+      createArticle(submission.id, null);
+      return;
+    }
+    setSelectedImage("");
+    setPickingImageFor(submission.id);
+  }
+
+  async function createArticle(submissionId: string, imageUrl: string | null) {
+    setBusyId(submissionId);
+    const res = await fetch(`/api/submissions/${submissionId}/create-article`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ imageUrl }),
+    });
+    setBusyId(null);
+    setPickingImageFor(null);
+    if (!res.ok) {
+      alert("Kunne ikke opprette kladd. Prøv igjen.");
+      return;
+    }
+    const { article } = await res.json();
+    router.push(`/dashboard/saker/${article.id}/rediger`);
   }
 
   if (submissions.length === 0) {
@@ -86,6 +114,13 @@ export function SubmissionList({ submissions }: { submissions: Submission[] }) {
               )}
               <button
                 disabled={busyId === s.id}
+                onClick={() => startCreateArticle(s)}
+                className="border border-accent bg-accent px-3 py-1 text-paper hover:opacity-90 disabled:opacity-50"
+              >
+                Lag kladd fra denne innsendingen
+              </button>
+              <button
+                disabled={busyId === s.id}
                 onClick={() => remove(s.id)}
                 className="border border-ink/30 px-3 py-1 text-muted hover:border-accent hover:text-accent disabled:opacity-50"
               >
@@ -93,6 +128,54 @@ export function SubmissionList({ submissions }: { submissions: Submission[] }) {
               </button>
             </div>
           </div>
+
+          {pickingImageFor === s.id && (
+            <div className="mt-3 border border-ink/20 bg-white p-4">
+              <p className="font-sans text-xs uppercase tracking-wide text-muted">
+                Velg hovedbilde for den nye saken (kan endres senere)
+              </p>
+              <div className="mt-2 flex flex-wrap gap-3">
+                <label className="flex cursor-pointer flex-col items-center gap-1">
+                  <div className="flex h-20 w-20 items-center justify-center border border-ink/30 bg-ink/5 font-sans text-xs text-muted">
+                    Ingen
+                  </div>
+                  <input
+                    type="radio"
+                    name={`image-${s.id}`}
+                    checked={selectedImage === ""}
+                    onChange={() => setSelectedImage("")}
+                  />
+                </label>
+                {s.imageUrls.map((url, i) => (
+                  <label key={url} className="flex cursor-pointer flex-col items-center gap-1">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={url} alt={`Bilde ${i + 1}`} className="h-20 w-20 border border-ink/30 object-cover" />
+                    <input
+                      type="radio"
+                      name={`image-${s.id}`}
+                      checked={selectedImage === url}
+                      onChange={() => setSelectedImage(url)}
+                    />
+                  </label>
+                ))}
+              </div>
+              <div className="mt-3 flex gap-2 font-sans text-xs uppercase tracking-wide">
+                <button
+                  disabled={busyId === s.id}
+                  onClick={() => createArticle(s.id, selectedImage || null)}
+                  className="border border-accent bg-accent px-3 py-1.5 text-paper hover:opacity-90 disabled:opacity-50"
+                >
+                  Opprett kladd
+                </button>
+                <button
+                  onClick={() => setPickingImageFor(null)}
+                  className="border border-ink/30 px-3 py-1.5 text-muted hover:border-ink hover:text-ink"
+                >
+                  Avbryt
+                </button>
+              </div>
+            </div>
+          )}
         </li>
       ))}
     </ul>

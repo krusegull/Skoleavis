@@ -49,6 +49,7 @@ export function ArticleForm({
   const [saving, setSaving] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [teaserLoading, setTeaserLoading] = useState(false);
+  const [cleanupLoading, setCleanupLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   function toggleAdditionalCategory(c: Category) {
@@ -156,6 +157,31 @@ export function ArticleForm({
     }
   }
 
+  async function cleanupBody() {
+    if (!body) {
+      setError("Lim inn teksten i brødtekst-feltet først.");
+      return;
+    }
+    if (!confirm("Dette erstatter brødteksten med en språkvasket versjon. Fortsette?")) return;
+    setCleanupLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/body-cleanup", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ body }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Kunne ikke rydde opp teksten.");
+        return;
+      }
+      setBody(data.body);
+    } finally {
+      setCleanupLoading(false);
+    }
+  }
+
   return (
     <div className="space-y-6">
       {initialArticle?.aiDrafted && (
@@ -246,7 +272,22 @@ export function ArticleForm({
       </div>
 
       <div>
-        <label className="block font-sans text-xs uppercase tracking-wide text-muted">Brødtekst</label>
+        <div className="flex items-center justify-between">
+          <label className="block font-sans text-xs uppercase tracking-wide text-muted">Brødtekst</label>
+          <button
+            type="button"
+            onClick={cleanupBody}
+            disabled={cleanupLoading}
+            className="font-sans text-xs uppercase tracking-wide text-accent hover:underline disabled:opacity-50"
+          >
+            {cleanupLoading ? "Rydder opp…" : "Rydd opp med AI"}
+          </button>
+        </div>
+        <p className="mt-1 font-serif text-xs text-muted">
+          Lim inn teksten slik den ble sendt inn (fra Word e.l. bevares fet/kursiv/lister
+          automatisk) - rediger fritt, eller bruk "Rydd opp med AI" for å vaske språk og
+          avsnitt uten å endre innholdet.
+        </p>
         <div className="mt-1">
           <RichTextEditor value={body} onChange={setBody} />
         </div>
