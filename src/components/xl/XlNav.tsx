@@ -31,8 +31,10 @@ export function XlNav() {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-        <Link href="/xl" className="font-display text-lg font-black uppercase tracking-tight text-[#f3ede0]">
-          Stuanytt<span className="text-[var(--xl-red)]">.</span>
+        <Link href="/xl" className="flex shrink-0 items-center gap-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="" className="h-8 w-8" />
+          <span className="font-display text-lg font-black italic tracking-tight text-[#f3ede0]">Stuanytt</span>
         </Link>
         <nav className="hidden items-center gap-6 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#f3ede0]/60 md:flex">
           {NAV_CATEGORIES.map((c) => (

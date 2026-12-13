@@ -105,9 +105,16 @@ Noen bevisste, forskningsbaserte valg i designet:
   og mindre anstrengelse for lengre tekst enn mørk modus gjør - mens en
   mørk, dramatisk "scene" fungerer godt for forsiden, der man oppdager og
   blar, ikke leser lange avsnitt.
-- **Ekte avis-vignett.** Forsiden åpner med en stor, trykt "masthead" -
-  avisnavn, dato og en dobbel regel-linje, slik ekte aviser åpner
-  forsiden sin - i stedet for en vanlig nettside-header.
+- **Ekte avis-vignett, med den faktiske logoen.** Forsiden åpner med en
+  stor, trykt "masthead" - avisnavn, dato og en dobbel regel-linje - men
+  bruker den *faktiske* Stuanytt-logoen (samme `logo.svg` som den vanlige
+  siden) i stedet for en nytegnet wordmark, og footeren viser til og med
+  det håndtegnede utkastet til logoen (`logo-sketch.jpg`) som et lite,
+  "skjevt" bilde, som om det var tapet opp på en oppslagstavle. Dette var
+  en bevisst korrigering etter at en tidlig versjon føltes for generisk
+  "AI-laget" - å bruke de faktiske, særegne merkevare-elementene i stedet
+  for oppfunnet typografi gjør at det ser ut som Stuanytt, ikke en
+  tilfeldig avis-mal.
 - **Saker gruppert i tydelige kategori-seksjoner** (Nyheter, Sport, Kultur
   osv.), hver med egen farge og "Se alle »"-lenke til kategorisiden - i
   stedet for én lang, blandet strøm. Seksjonene genereres automatisk ut

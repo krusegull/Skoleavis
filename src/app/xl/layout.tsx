@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { Fraunces, Newsreader, Inter } from "next/font/google";
+import { Playfair_Display, Newsreader, Inter } from "next/font/google";
 import "./styles.css";
 import { XlNav } from "@/components/xl/XlNav";
 import { XlFooter } from "@/components/xl/XlFooter";
 
-const display = Fraunces({
+/**
+ * Samme display-font som resten av Stuanytt bruker (src/app/layout.tsx) -
+ * bevisst valg: knytter /xl visuelt til den faktiske avisa i stedet for å
+ * innføre en ny, generisk "redaksjonell"-font (Fraunces m.fl. er blitt en
+ * gjenkjennelig AI-generert-design-klisjé). Egen, uavhengig font-instans
+ * her (ikke importert fra layout.tsx) - rører ikke den eksisterende filen.
+ */
+const display = Playfair_Display({
   subsets: ["latin"],
   variable: "--xl-font-display",
-  weight: ["600", "700", "900"],
+  weight: ["700", "900"],
   style: ["normal", "italic"],
 });
 
