@@ -88,7 +88,12 @@ Aktiviteter) ligger under "Mer"-knappen, for å holde menyen på én linje.
 En helt egen, visuelt ambisiøs visning av forsiden og sakene, med samme
 saker og avstemninger som resten av siden. Tanken er å vise hvor
 spektakulær avisa *kunne* sett ut, uten å måtte velge bort dagens enkle,
-raske og lett-leselige standarddesign.
+raske og lett-leselige standarddesign. Etter en runde med tilbakemelding
+("mer avis-lignende, men skikkelig rå") er v3 nå bygget rundt ekte
+avis-formspråk - stor vignett/masthead med utgave og dato, skarpe kanter
+fremfor avrundede web-kort, tynne regel-linjer mellom seksjoner, "stemplede"
+kategorimerker, og én gjennomgående rød trykksverte-aksent - fremfor forrige
+rundes roligere magasin-/gull-stil.
 
 Noen bevisste, forskningsbaserte valg i designet:
 
@@ -100,18 +105,24 @@ Noen bevisste, forskningsbaserte valg i designet:
   og mindre anstrengelse for lengre tekst enn mørk modus gjør - mens en
   mørk, dramatisk "scene" fungerer godt for forsiden, der man oppdager og
   blar, ikke leser lange avsnitt.
+- **Ekte avis-vignett.** Forsiden åpner med en stor, trykt "masthead" -
+  avisnavn, dato og en dobbel regel-linje, slik ekte aviser åpner
+  forsiden sin - i stedet for en vanlig nettside-header.
 - **Saker gruppert i tydelige kategori-seksjoner** (Nyheter, Sport, Kultur
-  osv.), hver med egen farge og "Se alle →"-lenke til kategorisiden - i
+  osv.), hver med egen farge og "Se alle »"-lenke til kategorisiden - i
   stedet for én lang, blandet strøm. Seksjonene genereres automatisk ut
   fra hvilke kategorier som faktisk har publiserte saker, så dette krever
   ingen koding når redaksjonen tar i bruk en ny kategori.
+- **"Ny"-stempel.** Saker publisert siste døgn får et rødt "NY"-merke på
+  bildet, som i en ekte løssalgsavis.
 - **Video i sakens toppbilde.** Har en sak video liggende (lagt til via
   "Videoer" i sakskjemaet), vises den første videoen som en stillferdig,
   lydløs loop øverst i saken, med en tydelig "Skru på lyd"-knapp - i
   stedet for bare et statisk bilde.
-- **Rolig fargepalett.** Én gjennomgående aksentfarge (gull) pluss
-  dempede, "redaksjonelle" farger per kategori - ikke neonfarger - for et
-  mer voksent, "ekte avis"-preg.
+- **Rå, trykksverte-aktig fargepalett.** Skarpe kanter (ingen avrundede
+  kort), tynne regel-linjer, og én gjennomgående rød aksentfarge for
+  kickere/regler/stempler - inspirert av klassisk avislayout, ikke en
+  myk "appdesign"-stil.
 
 Finnes kun på egen adresse (`/xl`) - det er **bevisst ingen lenke til den
 fra den vanlige siden**, siden oppdraget var at den vanlige siden ikke

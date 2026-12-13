@@ -26,16 +26,16 @@ export function categoryColor(category: Category): string {
   return CATEGORY_COLORS[category] ?? "#d6ff3f";
 }
 
+/** Stilisert som et klassisk avis-"stempel" - solid farge, skarpe kanter, fremfor en glassaktig web-pille. */
 export function CategoryTag({ category, size = "md" }: { category: Category; size?: "sm" | "md" }) {
   const color = categoryColor(category);
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border font-mono uppercase tracking-[0.15em] ${
+      className={`inline-flex items-center font-sans font-bold uppercase tracking-[0.12em] text-white ${
         size === "sm" ? "px-2 py-0.5 text-[10px]" : "px-3 py-1 text-xs"
       }`}
-      style={{ borderColor: `${color}55`, color, backgroundColor: `${color}14` }}
+      style={{ backgroundColor: color }}
     >
-      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
       {CATEGORY_LABELS[category]}
     </span>
   );

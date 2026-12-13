@@ -18,17 +18,18 @@ export function XlSection({ category, articles }: { category: Category; articles
   return (
     <section id={`seksjon-${CATEGORY_SLUGS[category]}`} className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-20">
       <Reveal>
-        <div className="flex items-center justify-between gap-4 border-b pb-3" style={{ borderColor: `${color}40` }}>
-          <h2 className="flex items-center gap-2 font-sans text-xs uppercase tracking-[0.25em] text-[#f3ede0]/50">
-            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
-            {CATEGORY_LABELS[category]}
-          </h2>
-          <Link
-            href={`/xl/kategori/${CATEGORY_SLUGS[category]}`}
-            className="font-sans text-xs uppercase tracking-[0.15em] text-[#f3ede0]/40 transition-colors hover:text-[#f3ede0]"
-          >
-            Se alle →
-          </Link>
+        <div className="border-t-4 pt-3" style={{ borderColor: color }}>
+          <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-3">
+            <h2 className="font-display text-2xl font-black uppercase tracking-tight text-[#f3ede0]">
+              {CATEGORY_LABELS[category]}
+            </h2>
+            <Link
+              href={`/xl/kategori/${CATEGORY_SLUGS[category]}`}
+              className="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#f3ede0]/40 transition-colors hover:text-[#f3ede0]"
+            >
+              Se alle »
+            </Link>
+          </div>
         </div>
       </Reveal>
 

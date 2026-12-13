@@ -28,9 +28,12 @@ export function XlHero({ article }: Props) {
       <div className="absolute inset-0 bg-gradient-to-r from-[#111013]/70 via-transparent to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-5 pb-14">
-        <p className="mb-4 font-sans text-xs uppercase tracking-[0.3em] text-[var(--xl-accent)]">Dagens toppsak</p>
+        <div className="mb-4 flex items-center gap-3">
+          <span className="h-[2px] w-8 bg-[var(--xl-red)]" />
+          <p className="font-sans text-xs font-bold uppercase tracking-[0.3em] text-[var(--xl-red)]">Dagens toppsak</p>
+        </div>
         <CategoryTag category={article.category} size="md" />
-        <h1 className="mt-5 font-display text-[clamp(2.2rem,6.5vw,5rem)] font-semibold leading-[0.98] text-[#f3ede0] drop-shadow-sm">
+        <h1 className="mt-5 font-display text-[clamp(2.2rem,6.5vw,5rem)] font-black leading-[0.95] tracking-tight text-[#f3ede0] drop-shadow-sm">
           {article.title}
         </h1>
         {teaser && (
@@ -38,7 +41,9 @@ export function XlHero({ article }: Props) {
         )}
         <div className="mt-6 flex items-center gap-3 font-sans text-xs uppercase tracking-[0.15em] text-[#f3ede0]/40">
           <span>{formatDate(article.publishedAt)}</span>
-          <span className="text-[var(--xl-accent)] transition-transform group-hover:translate-x-1">Les saken →</span>
+          <span className="font-semibold text-[var(--xl-red)] transition-transform group-hover:translate-x-1">
+            Les saken →
+          </span>
         </div>
       </div>
     </Link>

@@ -288,11 +288,18 @@ API-er, ingen ny kostnadskilde.
 
 Designvalg (se HÅNDBOK.md for full begrunnelse):
 
-- Mørk, filmaktig forside (Ken Burns-bilder, scroll-reveal, dempede
-  "redaksjonelle" kategorifarger i stedet for neon) for oppdagelse, men
-  artikkelteksten vises på en lys "papir"-bakgrunn (`.xl-paper` i
-  `styles.css`) - begrunnet i forskning på leseforståelse i mørk vs. lys
-  modus (se kilder i chat-historikken/HÅNDBOK.md).
+- v3: ekte avis-formspråk - `XlMasthead.tsx` gir forsiden en stor,
+  trykt vignett (avisnavn, dato, dobbel regel-linje). Skarpe kanter
+  (ingen `rounded-*` på bilder/kort), tynne regel-linjer mellom
+  seksjoner, "stemplede" kategorimerker (`CategoryTag.tsx`, solid farge
+  fremfor glass-pille) og én gjennomgående rød aksent (`--xl-red` i
+  `styles.css`) for kickere/regler/"NY"-merker.
+- Mørk, filmaktig forside (Ken Burns-bilder, scroll-reveal) for
+  oppdagelse, men artikkelteksten vises på en lys "papir"-bakgrunn
+  (`.xl-paper` i `styles.css`) - begrunnet i forskning på
+  leseforståelse i mørk vs. lys modus (se kilder i
+  chat-historikken/HÅNDBOK.md). Dette designvalget endres ikke selv om
+  resten av paletten er gjort røffere.
 - Saker grupperes i tydelige, fargede kategori-seksjoner på forsiden
   (`XlSection.tsx`), generert dynamisk ut fra `CATEGORY_ORDER` og hvilke
   kategorier som faktisk har publiserte saker - ingen hardkodede

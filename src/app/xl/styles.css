@@ -3,13 +3,14 @@
   Lastes ALDRI inn på resten av siden (importeres kun i src/app/xl/layout.tsx),
   så dette kan ikke påvirke det eksisterende designet.
 
-  Designretning (v2): dempet, "redaksjonell"/premium magasin-stil fremfor
-  neon - mørk, filmaktig masthead/forside for oppdagelse, men lesefladen for
-  selve artikkelteksten går over til en lys, varm "papir"-bakgrunn. Dette er
-  et bevisst valg: forskning (bl.a. Nielsen Norman Group sin gjennomgang av
-  dark-mode-studier) peker på at lys bakgrunn/mørk tekst gir bedre
-  leseforståelse og mindre kognitiv belastning for lengre tekst, mens mørk
-  "scene" fungerer godt for forsiden/oppdagelse. Se HÅNDBOK.md.
+  Designretning (v3): ekte "avis"-formspråk - fast/skarpe kanter (ikke
+  avrundede kort), tynne linjer/regler mellom seksjoner (som en
+  spalte-inndelt avis), en stor forside-"vignett" (masthead) med
+  utgave/dato, og én gjennomgående rød "trykksverte"-aksentfarge for
+  kickere/regler/merker - fremfor forrige versjons rolige gull/magasin-stil.
+  Fortsatt lys "papir"-bakgrunn for selve artikkelteksten (se .xl-paper
+  under) - det valget er forskningsbasert (leseforståelse, se HÅNDBOK.md)
+  og endres ikke bare fordi resten av paletten blir røffere.
 */
 
 .font-display {
@@ -21,17 +22,19 @@
 }
 
 .xl-root {
-  --xl-ink: #111013;
-  --xl-ink-soft: #2a2730;
-  --xl-bg: #111013;
-  --xl-bg-raised: #1a181d;
+  --xl-ink: #0d0d0e;
+  --xl-ink-soft: #232226;
+  --xl-bg: #0d0d0e;
+  --xl-bg-raised: #19181a;
   --xl-paper: #faf7f0;
   --xl-paper-dim: #efe9db;
   --xl-paper-ink: #1d1a16;
   --xl-cream: #f3ede0;
   --xl-accent: #c9a227;
   --xl-accent-deep: #8a5a2b;
-  --xl-line: rgba(255, 255, 255, 0.1);
+  --xl-red: #b3261e;
+  --xl-red-deep: #7c1a15;
+  --xl-line: rgba(255, 255, 255, 0.12);
   background: var(--xl-bg);
   color: var(--xl-cream);
   scroll-behavior: smooth;
@@ -42,13 +45,31 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.05;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
+/* Avis-vignetten (masthead) på forsiden - tykk/tynn dobbel-regel, klassisk avis-grep. */
+.xl-masthead-rule {
+  border-top: 4px solid var(--xl-cream);
+  padding-top: 6px;
+  border-bottom: 1px solid var(--xl-cream);
+}
+
+/* Tynne, rette regel-linjer mellom seksjoner - fremfor avrundede kort-skygger. */
+.xl-hairline {
+  border-color: var(--xl-line);
+}
+
+/* "NY"-merke (rød trykk-stempel) på ferske saker. */
+.xl-stamp {
+  background: var(--xl-red);
+  color: #fff;
+}
+
 .xl-gradient-text {
-  background-image: linear-gradient(100deg, var(--xl-accent) 0%, #e2c468 100%);
+  background-image: linear-gradient(100deg, var(--xl-red) 0%, #e5564a 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -108,7 +129,7 @@
   left: 0;
   height: 3px;
   z-index: 60;
-  background: linear-gradient(90deg, var(--xl-accent), var(--xl-accent-deep));
+  background: var(--xl-red);
   transition: width 0.1s linear;
 }
 
@@ -117,10 +138,10 @@
   font-family: var(--xl-font-display);
   font-size: 4.2rem;
   line-height: 0.82;
-  font-weight: 600;
+  font-weight: 700;
   padding-right: 0.15em;
   margin-top: 0.05em;
-  color: var(--xl-accent-deep);
+  color: var(--xl-red);
 }
 
 .xl-prose {
@@ -133,7 +154,7 @@
 .xl-prose blockquote {
   margin: 2.5rem 0;
   padding: 1.5rem 2rem;
-  border-left: 3px solid var(--xl-accent-deep);
+  border-left: 4px solid var(--xl-red);
   font-family: var(--xl-font-display);
   font-size: 1.5rem;
   line-height: 1.4;
@@ -145,7 +166,7 @@
   padding-left: 1.4em;
 }
 .xl-prose a {
-  color: var(--xl-accent-deep);
+  color: var(--xl-red);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

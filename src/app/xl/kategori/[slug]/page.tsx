@@ -25,7 +25,7 @@ export default async function XlKategoriPage({ params }: { params: { slug: strin
     <div className="relative z-10 mx-auto max-w-6xl px-5 pb-28 pt-16">
       <Reveal>
         <CategoryTag category={category} size="md" />
-        <h1 className="mt-5 font-display text-[clamp(2rem,6vw,4rem)] font-semibold italic leading-[0.95] text-[#f3ede0]">
+        <h1 className="mt-5 font-display text-[clamp(2rem,6vw,4rem)] font-black uppercase leading-[0.9] tracking-tight text-[#f3ede0]">
           {CATEGORY_LABELS[category]}
         </h1>
       </Reveal>

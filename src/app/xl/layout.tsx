@@ -7,7 +7,7 @@ import { XlFooter } from "@/components/xl/XlFooter";
 const display = Fraunces({
   subsets: ["latin"],
   variable: "--xl-font-display",
-  weight: ["600", "700"],
+  weight: ["600", "700", "900"],
   style: ["normal", "italic"],
 });
 

@@ -52,7 +52,7 @@ export default async function XlArtikkelPage({ params }: { params: { id: string 
       </div>
 
       {/* Lesefladen - lys "papir"-bakgrunn for selve artikkelteksten, se styles.css for begrunnelse. */}
-      <article className="xl-paper relative -mt-6 rounded-t-3xl shadow-[0_-20px_60px_rgba(0,0,0,0.35)]">
+      <article className="xl-paper relative shadow-[0_-20px_60px_rgba(0,0,0,0.35)]">
         <div className="mx-auto max-w-2xl px-5 pb-24 pt-10">
           <div className="flex flex-wrap items-center gap-3">
             <CategoryTag category={article.category} size="md" />
@@ -64,7 +64,7 @@ export default async function XlArtikkelPage({ params }: { params: { id: string 
           </div>
 
           <Reveal>
-            <h1 className="mt-5 font-display text-[clamp(2rem,5.5vw,3.3rem)] font-semibold leading-[1.05] text-[#1d1a16]">
+            <h1 className="mt-5 font-display text-[clamp(2rem,5.5vw,3.3rem)] font-black leading-[1.02] tracking-tight text-[#1d1a16]">
               {article.title}
             </h1>
           </Reveal>
@@ -84,7 +84,7 @@ export default async function XlArtikkelPage({ params }: { params: { id: string 
               key={video.id}
               src={video.url}
               muted={video.muted}
-              className="mt-10 h-auto w-full rounded-xl bg-black"
+              className="mt-10 h-auto w-full border border-[#1d1a16]/15 bg-black"
             />
           ))}
 
