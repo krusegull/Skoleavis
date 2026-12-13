@@ -22,22 +22,23 @@ export function XlHero({ article }: Props) {
           className="xl-kenburns object-cover"
         />
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-[#161620] via-[#07070a] to-[#07070a]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#2a2730] via-[#111013] to-[#111013]" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/40 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#07070a]/70 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#111013] via-[#111013]/40 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#111013]/70 via-transparent to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-5 pb-14">
+        <p className="mb-4 font-sans text-xs uppercase tracking-[0.3em] text-[var(--xl-accent)]">Dagens toppsak</p>
         <CategoryTag category={article.category} size="md" />
-        <h1 className="mt-5 font-display text-[clamp(2.4rem,7vw,5.5rem)] font-bold leading-[0.95] text-white drop-shadow-sm">
+        <h1 className="mt-5 font-display text-[clamp(2.2rem,6.5vw,5rem)] font-semibold leading-[0.98] text-[#f3ede0] drop-shadow-sm">
           {article.title}
         </h1>
         {teaser && (
-          <p className="mt-5 max-w-2xl text-lg text-white/70 sm:text-xl">{teaser}</p>
+          <p className="mt-5 max-w-2xl font-read text-lg text-[#f3ede0]/70 sm:text-xl">{teaser}</p>
         )}
-        <div className="mt-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-white/40">
+        <div className="mt-6 flex items-center gap-3 font-sans text-xs uppercase tracking-[0.15em] text-[#f3ede0]/40">
           <span>{formatDate(article.publishedAt)}</span>
-          <span className="text-[var(--xl-lime)] transition-transform group-hover:translate-x-1">Les saken →</span>
+          <span className="text-[var(--xl-accent)] transition-transform group-hover:translate-x-1">Les saken →</span>
         </div>
       </div>
     </Link>

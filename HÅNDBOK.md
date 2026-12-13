@@ -83,12 +83,35 @@ sider (Reportasje, Intervju, Anmeldelse, Ukas nyhet, Historiske nyheter,
 Konkurranse, Kronikk, Annerledesdager, Kryssord, Redaksjonen, Om oss,
 Aktiviteter) ligger under "Mer"-knappen, for å holde menyen på én linje.
 
-### "WOW-utgaven" (`/xl`)
+### "Edition" - den eksperimentelle WOW-utgaven (`/xl`)
 
-En helt egen, eksperimentell visning av forsiden og sakene - mørk,
-animert og mer "magasin-aktig" enn resten av siden, men med akkurat samme
-saker og avstemninger. Tanken er å vise hvor spektakulær avisa *kunne* sett
-ut, uten å måtte velge bort dagens enkle, raske og lett-leselige design.
+En helt egen, visuelt ambisiøs visning av forsiden og sakene, med samme
+saker og avstemninger som resten av siden. Tanken er å vise hvor
+spektakulær avisa *kunne* sett ut, uten å måtte velge bort dagens enkle,
+raske og lett-leselige standarddesign.
+
+Noen bevisste, forskningsbaserte valg i designet:
+
+- **Mørk forside, lys lesing.** Forsiden og sak-heltbildet er mørke og
+  filmaktige for å vekke oppmerksomhet, men selve artikkelteksten vises på
+  en lys, varm bakgrunn. Dette er ikke tilfeldig: tilgjengelig forskning
+  (bl.a. Nielsen Norman Group sin gjennomgang av studier på mørk/lys
+  modus) peker på at lys bakgrunn med mørk tekst gir bedre leseforståelse
+  og mindre anstrengelse for lengre tekst enn mørk modus gjør - mens en
+  mørk, dramatisk "scene" fungerer godt for forsiden, der man oppdager og
+  blar, ikke leser lange avsnitt.
+- **Saker gruppert i tydelige kategori-seksjoner** (Nyheter, Sport, Kultur
+  osv.), hver med egen farge og "Se alle →"-lenke til kategorisiden - i
+  stedet for én lang, blandet strøm. Seksjonene genereres automatisk ut
+  fra hvilke kategorier som faktisk har publiserte saker, så dette krever
+  ingen koding når redaksjonen tar i bruk en ny kategori.
+- **Video i sakens toppbilde.** Har en sak video liggende (lagt til via
+  "Videoer" i sakskjemaet), vises den første videoen som en stillferdig,
+  lydløs loop øverst i saken, med en tydelig "Skru på lyd"-knapp - i
+  stedet for bare et statisk bilde.
+- **Rolig fargepalett.** Én gjennomgående aksentfarge (gull) pluss
+  dempede, "redaksjonelle" farger per kategori - ikke neonfarger - for et
+  mer voksent, "ekte avis"-preg.
 
 Finnes kun på egen adresse (`/xl`) - det er **bevisst ingen lenke til den
 fra den vanlige siden**, siden oppdraget var at den vanlige siden ikke
@@ -96,6 +119,12 @@ skulle endres i det hele tatt. Fra `/xl` kommer man tilbake til den vanlige
 forsiden med "← Vanlig visning" øverst. Rent eksperimentelt - si fra om du
 vil ha en synlig lenke til den fra vanlig-menyen, vil at den skal bli den
 nye forsiden, eller vil fjerne den helt.
+
+**Vedlikehold:** `/xl` viser bare det som allerede finnes i dashbordet -
+saker, bilder, video, kategorier og avstemninger. Det er ingen egne
+innstillinger eller tekster å redigere spesifikt for `/xl` - en ny lærer
+som overtar redaksjonen trenger ikke å kunne noe ekstra for at denne
+utgaven skal holde seg oppdatert, bare bruke dashbordet som vanlig.
 
 ## Dashbord (innlogget)
 

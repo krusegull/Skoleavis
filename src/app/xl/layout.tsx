@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Fraunces, Newsreader, Inter } from "next/font/google";
 import "./styles.css";
 import { XlNav } from "@/components/xl/XlNav";
 import { XlFooter } from "@/components/xl/XlFooter";
 
-const display = Space_Grotesk({
+const display = Fraunces({
   subsets: ["latin"],
   variable: "--xl-font-display",
-  weight: ["700"],
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
+});
+
+const read = Newsreader({
+  subsets: ["latin"],
+  variable: "--xl-font-read",
 });
 
 const sans = Inter({
@@ -16,7 +22,7 @@ const sans = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Stuanytt XL",
+  title: "Stuanytt Edition",
   description: "Stuanytt - konseptvisning",
 };
 
@@ -33,7 +39,7 @@ export default function XlLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
       id="xl-scroll"
-      className={`${display.variable} ${sans.variable} xl-root fixed inset-0 z-[100] overflow-y-auto`}
+      className={`${display.variable} ${read.variable} ${sans.variable} xl-root fixed inset-0 z-[100] overflow-y-auto`}
       style={{ fontFamily: "var(--xl-font-sans), sans-serif" }}
     >
       <div className="xl-grain" />

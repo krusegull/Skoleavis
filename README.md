@@ -279,13 +279,31 @@ normalt.
 
 Både Vercel og Neon sine gratisnivåer er mer enn nok til denne skalaen.
 
-## "WOW-utgaven" (/xl)
+## "Edition" - den eksperimentelle WOW-utgaven (/xl)
 
-En helt separat, visuelt eksperimentell visning av forsiden og sakene,
+En helt separat, visuelt ambisiøs visning av forsiden og sakene,
 tilgjengelig på `/xl`, `/xl/sak/[id]` og `/xl/kategori/[slug]`. Gjenbruker
-samme data (saker, avstemninger) som resten av siden via Prisma, men med et
-helt annet, mørkt og animert design (Ken Burns-bilder, scroll-reveal,
-horisontal snap-scroll, fargekodede kategorimerker).
+samme data (saker, avstemninger) som resten av siden via Prisma - ingen nye
+API-er, ingen ny kostnadskilde.
+
+Designvalg (se HÅNDBOK.md for full begrunnelse):
+
+- Mørk, filmaktig forside (Ken Burns-bilder, scroll-reveal, dempede
+  "redaksjonelle" kategorifarger i stedet for neon) for oppdagelse, men
+  artikkelteksten vises på en lys "papir"-bakgrunn (`.xl-paper` i
+  `styles.css`) - begrunnet i forskning på leseforståelse i mørk vs. lys
+  modus (se kilder i chat-historikken/HÅNDBOK.md).
+- Saker grupperes i tydelige, fargede kategori-seksjoner på forsiden
+  (`XlSection.tsx`), generert dynamisk ut fra `CATEGORY_ORDER` og hvilke
+  kategorier som faktisk har publiserte saker - ingen hardkodede
+  antakelser om innhold.
+- `src/app/xl/template.tsx` gir en enkel, robust side-overgang (CSS-only
+  fade/slide) ved hver navigasjon innenfor `/xl` - bevisst IKKE bygget på
+  den eksperimentelle View Transitions-APIen, som har ujevn
+  nettleserstøtte.
+- Har en sak video (`ArticleVideo`), vises den første som en lydløs,
+  loopende "ambient" video i toppbildet (`XlHeroVideo.tsx`), med en knapp
+  for å skru på lyd - ellers vanlig statisk bilde.
 
 Bygget som en helt isolert seksjon for å garantere at **ingenting i resten
 av siden er endret**: egen CSS-fil (`src/app/xl/styles.css`, importeres kun
@@ -294,9 +312,10 @@ endringer i `tailwind.config.ts`, `globals.css` eller den delte
 Header/Footer. `src/app/xl/layout.tsx` er ikke en ekte Next.js "root
 layout" - den er en fullskjerms CSS-overlay (`fixed inset-0`) som visuelt
 dekker den vanlige Header/Footer, nøstet inni den eksisterende rot-layouten.
+Innholdet scroller i et eget element (`#xl-scroll`) siden overlayen bruker
+`overflow-y-auto` - scroll-avhengige komponenter (`XlNav`, `ReadingProgress`)
+lytter derfor på dette elementet, ikke på `window`.
 
-Ren visningsvariant - ingen nye API-er, ingen ny kostnadskilde. Avstemning
-på `/xl` bruker den samme `/api/polls/[id]/vote`-ruten som resten av siden.
 Lenkes til fra "← Vanlig visning" (tilbake til `/`) i toppmenyen.
 
 ## Prosjektstruktur

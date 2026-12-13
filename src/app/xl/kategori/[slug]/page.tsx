@@ -18,24 +18,25 @@ export default async function XlKategoriPage({ params }: { params: { slug: strin
       OR: [{ category }, { additionalCategories: { has: category } }],
     },
     orderBy: { publishedAt: "desc" },
+    include: { _count: { select: { videos: true } } },
   });
 
   return (
     <div className="relative z-10 mx-auto max-w-6xl px-5 pb-28 pt-16">
       <Reveal>
         <CategoryTag category={category} size="md" />
-        <h1 className="mt-5 font-display text-[clamp(2rem,6vw,4rem)] font-bold leading-[0.95] text-white">
+        <h1 className="mt-5 font-display text-[clamp(2rem,6vw,4rem)] font-semibold italic leading-[0.95] text-[#f3ede0]">
           {CATEGORY_LABELS[category]}
         </h1>
       </Reveal>
 
       {articles.length === 0 ? (
-        <p className="mt-10 text-white/40">Ingen saker i denne kategorien ennå.</p>
+        <p className="mt-10 text-[#f3ede0]/40">Ingen saker i denne kategorien ennå.</p>
       ) : (
         <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((article, i) => (
             <Reveal key={article.id} delay={(i % 6) * 60}>
-              <XlArticleCard article={article} size="md" />
+              <XlArticleCard article={article} size="md" hasVideo={article._count.videos > 0} />
             </Reveal>
           ))}
         </div>

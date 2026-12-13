@@ -30,7 +30,7 @@ export function XlPollVote({ pollId, options }: { pollId: string; options: Optio
   }
 
   if (voted) {
-    return <p className="font-mono text-sm uppercase tracking-[0.1em] text-[var(--xl-lime)]">Takk for stemmen din!</p>;
+    return <p className="font-sans text-sm uppercase tracking-[0.1em] text-[var(--xl-accent)]">Takk for stemmen din!</p>;
   }
 
   return (
@@ -42,13 +42,13 @@ export function XlPollVote({ pollId, options }: { pollId: string; options: Optio
             type="button"
             onClick={() => vote(option.id)}
             disabled={busyId !== null}
-            className="rounded-full border border-white/20 px-5 py-2 text-sm font-medium text-white transition-colors hover:border-[var(--xl-lime)] hover:text-[var(--xl-lime)] disabled:opacity-50"
+            className="rounded-full border border-white/20 px-5 py-2 text-sm font-medium text-white transition-colors hover:border-[var(--xl-accent)] hover:text-[var(--xl-accent)] disabled:opacity-50"
           >
             {busyId === option.id ? "Stemmer…" : option.label}
           </button>
         ))}
       </div>
-      {error && <p className="mt-3 text-sm text-[var(--xl-pink)]">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[#d97a5f]">{error}</p>}
     </div>
   );
 }

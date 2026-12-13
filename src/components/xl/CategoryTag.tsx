@@ -1,20 +1,25 @@
 import { Category } from "@prisma/client";
 import { CATEGORY_LABELS } from "@/lib/constants";
 
-/** Hver kategori får sin egen fargeidentitet i WOW-utgaven - rent visuelt, påvirker ikke resten av siden. */
+/**
+ * Hver kategori får sin egen, dempede fargeidentitet i WOW-utgaven - rent
+ * visuelt, påvirker ikke resten av siden. Dempede/"redaksjonelle" farger
+ * fremfor neonfarger, for et roligere og mer profesjonelt preg enn den
+ * aller første versjonen av /xl hadde.
+ */
 const CATEGORY_COLORS: Record<Category, string> = {
-  NEWS: "#d6ff3f",
-  REPORTAGE: "#ff3f8e",
-  INTERVIEW: "#3ff0ff",
-  REVIEW: "#ffb84d",
-  SPORT: "#4dff9e",
-  CULTURE: "#c38fff",
-  WEEKLY_PICK: "#ff5c5c",
-  HISTORICAL_NEWS: "#ffd93f",
-  COMPETITION: "#3fa9ff",
-  OPINION: "#ff8a3f",
-  DIFFERENT_DAYS: "#7effc3",
-  CROSSWORD: "#f3a6ff",
+  NEWS: "#c0392b",
+  REPORTAGE: "#9a6a3a",
+  INTERVIEW: "#2f6f6a",
+  REVIEW: "#6b5b95",
+  SPORT: "#2e7d5b",
+  CULTURE: "#a8763e",
+  WEEKLY_PICK: "#b5892b",
+  HISTORICAL_NEWS: "#6b6258",
+  COMPETITION: "#1f6f8b",
+  OPINION: "#9c4221",
+  DIFFERENT_DAYS: "#4a7a6b",
+  CROSSWORD: "#7a4a6b",
 };
 
 export function categoryColor(category: Category): string {
