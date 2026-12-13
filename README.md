@@ -279,6 +279,26 @@ normalt.
 
 Både Vercel og Neon sine gratisnivåer er mer enn nok til denne skalaen.
 
+## "WOW-utgaven" (/xl)
+
+En helt separat, visuelt eksperimentell visning av forsiden og sakene,
+tilgjengelig på `/xl`, `/xl/sak/[id]` og `/xl/kategori/[slug]`. Gjenbruker
+samme data (saker, avstemninger) som resten av siden via Prisma, men med et
+helt annet, mørkt og animert design (Ken Burns-bilder, scroll-reveal,
+horisontal snap-scroll, fargekodede kategorimerker).
+
+Bygget som en helt isolert seksjon for å garantere at **ingenting i resten
+av siden er endret**: egen CSS-fil (`src/app/xl/styles.css`, importeres kun
+av `src/app/xl/layout.tsx`), egne komponenter (`src/components/xl/`), ingen
+endringer i `tailwind.config.ts`, `globals.css` eller den delte
+Header/Footer. `src/app/xl/layout.tsx` er ikke en ekte Next.js "root
+layout" - den er en fullskjerms CSS-overlay (`fixed inset-0`) som visuelt
+dekker den vanlige Header/Footer, nøstet inni den eksisterende rot-layouten.
+
+Ren visningsvariant - ingen nye API-er, ingen ny kostnadskilde. Avstemning
+på `/xl` bruker den samme `/api/polls/[id]/vote`-ruten som resten av siden.
+Lenkes til fra "← Vanlig visning" (tilbake til `/`) i toppmenyen.
+
 ## Prosjektstruktur
 
 ```
@@ -289,5 +309,7 @@ src/lib/permissions.ts      Eneste sted rettigheter er definert (rollebasert)
 src/lib/schoolYear.ts       Gjeldende skoleår, roster, rolleoppslag
 src/app/                    Sider (forside, kategori, sak, arkiv, redaksjonen, dashbord)
 src/app/api/                API-ruter (saker, brukere, skoleår, teaser)
+src/app/xl/                 "WOW-utgaven" - isolert, eksperimentell visning (se over)
 src/components/             Delte UI-komponenter
+src/components/xl/          Komponenter som kun brukes av /xl
 ```

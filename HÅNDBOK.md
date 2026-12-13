@@ -83,6 +83,20 @@ sider (Reportasje, Intervju, Anmeldelse, Ukas nyhet, Historiske nyheter,
 Konkurranse, Kronikk, Annerledesdager, Kryssord, Redaksjonen, Om oss,
 Aktiviteter) ligger under "Mer"-knappen, for å holde menyen på én linje.
 
+### "WOW-utgaven" (`/xl`)
+
+En helt egen, eksperimentell visning av forsiden og sakene - mørk,
+animert og mer "magasin-aktig" enn resten av siden, men med akkurat samme
+saker og avstemninger. Tanken er å vise hvor spektakulær avisa *kunne* sett
+ut, uten å måtte velge bort dagens enkle, raske og lett-leselige design.
+
+Finnes kun på egen adresse (`/xl`) - det er **bevisst ingen lenke til den
+fra den vanlige siden**, siden oppdraget var at den vanlige siden ikke
+skulle endres i det hele tatt. Fra `/xl` kommer man tilbake til den vanlige
+forsiden med "← Vanlig visning" øverst. Rent eksperimentelt - si fra om du
+vil ha en synlig lenke til den fra vanlig-menyen, vil at den skal bli den
+nye forsiden, eller vil fjerne den helt.
+
 ## Dashbord (innlogget)
 
 - **Mine kladder** - egne saker, uansett status

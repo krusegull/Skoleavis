@@ -1,0 +1,133 @@
+/*
+  Stiler kun for /xl - den selvstendige "WOW-utgaven" av forsiden.
+  Lastes ALDRI inn på resten av siden (importeres kun i src/app/xl/layout.tsx),
+  så dette kan ikke påvirke det eksisterende designet.
+*/
+
+.font-display {
+  font-family: var(--xl-font-display);
+}
+
+.xl-root {
+  --xl-bg: #07070a;
+  --xl-bg-raised: #0f0f14;
+  --xl-ink: #f3f1ea;
+  --xl-muted: #9a978f;
+  --xl-lime: #d6ff3f;
+  --xl-pink: #ff3f8e;
+  --xl-cyan: #3ff0ff;
+  background: var(--xl-bg);
+  color: var(--xl-ink);
+}
+
+.xl-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.xl-gradient-text {
+  background-image: linear-gradient(100deg, var(--xl-lime) 0%, var(--xl-pink) 55%, var(--xl-cyan) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@keyframes xl-kenburns {
+  from { transform: scale(1.08) translate3d(0, 0, 0); }
+  to { transform: scale(1.18) translate3d(-1%, -1%, 0); }
+}
+.xl-kenburns {
+  animation: xl-kenburns 18s ease-in-out infinite alternate;
+}
+
+@keyframes xl-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.xl-reveal {
+  opacity: 0;
+}
+.xl-reveal.xl-in {
+  animation: xl-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.xl-marquee-track {
+  display: inline-flex;
+  animation: xl-marquee 32s linear infinite;
+}
+@keyframes xl-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.xl-rail {
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.xl-rail::-webkit-scrollbar {
+  display: none;
+}
+.xl-rail > * {
+  scroll-snap-align: start;
+}
+
+.xl-noise-border {
+  border-image: linear-gradient(100deg, var(--xl-lime), var(--xl-pink), var(--xl-cyan)) 1;
+}
+
+.xl-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--xl-lime), var(--xl-pink), var(--xl-cyan));
+  transition: width 0.1s linear;
+}
+
+.xl-dropcap::first-letter {
+  float: left;
+  font-family: var(--xl-font-display);
+  font-size: 4.5rem;
+  line-height: 0.8;
+  font-weight: 700;
+  padding-right: 0.15em;
+  margin-top: 0.05em;
+  background-image: linear-gradient(135deg, var(--xl-lime), var(--xl-pink));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.xl-prose p {
+  margin-top: 1.4em;
+  line-height: 1.75;
+}
+.xl-prose blockquote {
+  margin: 2.5rem 0;
+  padding: 1.5rem 2rem;
+  border-left: 3px solid var(--xl-lime);
+  font-family: var(--xl-font-display);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-style: normal;
+  background: var(--xl-bg-raised);
+}
+.xl-prose ul, .xl-prose ol {
+  margin-top: 1.2em;
+  padding-left: 1.4em;
+}
+.xl-prose a {
+  color: var(--xl-lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.xl-prose strong {
+  color: #fff;
+}
