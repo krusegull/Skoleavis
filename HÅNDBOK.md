@@ -114,7 +114,14 @@ Noen bevisste, forskningsbaserte valg i designet:
   en bevisst korrigering etter at en tidlig versjon føltes for generisk
   "AI-laget" - å bruke de faktiske, særegne merkevare-elementene i stedet
   for oppfunnet typografi gjør at det ser ut som Stuanytt, ikke en
-  tilfeldig avis-mal.
+  tilfeldig avis-mal. Vignetten har også fått et ekte bilde av
+  Haugenstua skole-bygget som bakgrunn (`public/xl/haugenstua-skole.jpg`).
+  **Obs:** bildet Eirik sendte var allerede nedskalert til 1024×225 px av
+  chat-appen før det nådde meg, så det er litt mykt/uskarpt når det
+  strekkes til full skjermbredde på en stor skjerm. For et virkelig skarpt
+  resultat trengs originalbildet (rett fra telefonen, ikke videresendt/
+  komprimert via en chat-app) - send det gjerne som en vanlig fil/e-post
+  i stedet for et skjermbilde eller en videresending.
 - **Saker gruppert i tydelige kategori-seksjoner** (Nyheter, Sport, Kultur
   osv.), hver med egen farge og "Se alle »"-lenke til kategorisiden - i
   stedet for én lang, blandet strøm. Seksjonene genereres automatisk ut
